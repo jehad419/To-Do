@@ -1,0 +1,433 @@
+
+/* Global Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f8fc;
+    color: #252b36;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* Navbar */
+
+.navbar {
+    background-color: #222831;
+    padding: 20px 0;
+    color: white;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+}
+
+.logo span {
+    color: #4f8cff;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 12px;
+}
+
+
+/* Main Container */
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+    flex: 1;
+}
+
+
+/* Dashboard Header */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.dashboard-header h1 {
+    color: #2563eb;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.dashboard-header p {
+    color: #7b8494;
+}
+
+.task-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 15px 22px;
+    min-width: 115px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.stat-card h2 {
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    font-size: 13px;
+}
+
+.green {
+    color: #16845c;
+}
+
+.orange {
+    color: #e5a000;
+}
+
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-danger {
+    background: #e5484d;
+    color: white;
+}
+
+.btn-info {
+    background: #06b6d4;
+    color: white;
+}
+
+.btn-secondary {
+    background: #64748b;
+    color: white;
+}
+
+.btn-success {
+    background: #159568;
+    color: white;
+}
+
+
+/* Filter Section */
+
+.filter-section {
+    background: white;
+    padding: 22px;
+    border-radius: 9px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 35px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-group select {
+    padding: 12px;
+    border: 1px solid #dce0e8;
+    border-radius: 5px;
+    background: white;
+    outline: none;
+}
+
+.filter-group select:focus {
+    border-color: #2563eb;
+}
+
+.filter-btn {
+    padding: 12px 25px;
+}
+
+
+/* Task Sections */
+
+.task-section {
+    margin-bottom: 40px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading span {
+    color: #7b8494;
+    font-size: 13px;
+}
+
+.completed-heading {
+    color: #16845c;
+}
+
+.pending-heading {
+    color: #e5a000;
+}
+
+
+/* Task Grid */
+
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* Task Cards */
+
+.task-card {
+    background: white;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: 0.2s;
+}
+
+.task-card:hover {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+.completed-card {
+    border-left: 4px solid #16845c;
+}
+
+.pending-card {
+    border-left: 4px solid #e5a000;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.task-header h3 {
+    font-size: 18px;
+}
+
+.description {
+    color: #697386;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+
+/* Status Badges */
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.completed-badge {
+    background: #dcfce7;
+    color: #16845c;
+}
+
+.pending-badge {
+    background: #fef3c7;
+    color: #b77900;
+}
+
+
+/* Category */
+
+.category {
+    display: inline-block;
+    background: #e9eaf0;
+    color: #555f70;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+
+/* Task Information */
+
+.task-info {
+    margin-bottom: 18px;
+}
+
+.task-info p {
+    font-size: 13px;
+    margin-bottom: 9px;
+    color: #515968;
+}
+
+.task-info strong {
+    color: #252b36;
+}
+
+
+/* Task Actions */
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+
+/* Footer */
+
+.footer {
+    background: #222831;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .task-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+    }
+
+    .task-stats {
+        width: 100%;
+    }
+
+    .stat-card {
+        flex: 1;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .nav-container {
+        width: 92%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 12px 9px;
+    }
+
+    .stat-card h2 {
+        font-size: 20px;
+    }
+
+    .stat-card p {
+        font-size: 10px;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+
+    .filter-btn {
+        width: 100%;
+    }
+
+    .task-card {
+        padding: 16px;
+    }
+
+    .task-header h3 {
+        font-size: 16px;
+    }
+
+    .task-actions .btn {
+        font-size: 11px;
+        padding: 9px 11px;
+    }
+}

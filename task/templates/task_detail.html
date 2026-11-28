@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}
+    To-Do | Task Details
+{% endblock title %}
+
+{% block content %}
+    
+<div class="container">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Task Details</h1>
+            <p>View your task information and stay productive.</p>
+        </div>
+    </div>
+
+    <div class="task-section">
+
+        <div class="task-grid">
+
+            <div class="task-card {% if task.is_completed %}completed-card{% else %}pending-card{% endif %}">
+
+                <div class="task-card-header">
+                    <h3>{{ task.title }}</h3>
+
+                    {% if task.is_completed %}
+                        <span class="status-badge completed">
+                            Completed
+                        </span>
+                    {% else %}
+                        <span class="status-badge pending">
+                            Pending
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="task-details">
+
+                    <h4>Description</h4>
+                    <p>{{ task.description|default:"No description provided."|linebreaksbr }}</p>
+
+                    <hr>
+
+                    <div class="task-meta">
+                        <p>
+                            <strong>Category:</strong>
+                            <span class="category-badge">
+                                {{ task.get_category_display }}
+                            </span>
+                        </p>
+
+                        <p>
+                            <strong>Due Date:</strong>
+                            {{ task.due_date|date:"d F Y" }}
+                        </p>
+
+                        <p>
+                            <strong>Due Time:</strong>
+                            {{ task.due_time|time:"h:i A" }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ task.get_status_display }}
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="task-actions">
+
+                    <a href="{% url 'task_list' %}" class="btn">
+                        Back
+                    </a>
+
+                    <a href="#" class="btn btn-secondary">
+                        Edit
+                    </a>
+
+                    <form action="{% url 'task_delete' task.id %}" method="POST">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock content %}

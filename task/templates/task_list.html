@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}
+    To-Do | Dashboard
+{% endblock title %}
+
+{% block content %}
+     <!-- Main Content -->
+    <main class="container">
+
+        <!-- Dashboard Header -->
+        <section class="dashboard-header">
+            <div>
+                <h1>My Tasks</h1>
+                <p>Manage your tasks and stay productive.</p>
+            </div>
+
+            <div class="task-stats">
+                <div class="stat-card">
+                    <h2>{{total_tasks}}</h2>
+                    <p>Total Tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 class="green">{{completed_tasks_count}}</h2>
+                    <p>Completed</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 class="orange">{{pending_tasks_count}}</h2>
+                    <p>Pending</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Filters -->
+        <section class="filter-section">
+
+            <div class="filter-group">
+                <label>Task Status</label>
+                <select name="status">
+                    <option value="all">All Tasks</option>
+                    {% for value , label in statuses %}
+                        <option name="{{value}}">{{label}}</option>
+                    {% endfor %}
+                    
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Category</label>
+                <select name=category>
+                    <option value='all'>All Categories</option>
+                    {% for value , label in categories %}
+                        <option name='{{value}}'>{{label}}</option>
+                    {% endfor %}
+                    
+
+                </select>
+            </div>
+
+            <button class="btn btn-primary filter-btn">Filter</button>
+
+        </section>
+
+
+    <!-- Completed Tasks -->
+        <section class="task-section">
+
+            <div class="section-heading">
+                <h2 class="completed-heading">Completed Tasks</h2>
+                <span>{{completed_tasks_count}}</span>
+            </div>
+
+            {% for task in completed_tasks %}
+                <div class="task-grid">
+
+                <div class="task-card completed-card">
+
+                    <div class="task-header">
+                        <h3>{{task.title}}</h3>
+                        <span class="badge completed-badge">Completed</span>
+                    </div>
+
+                    <p class="description">
+                        {{task.description}}
+                    </p>
+
+                    <div class="task-info">
+                        <p><strong>Category:</strong>
+                            <span class="category">{{task.get_category_display}}</span>
+                        </p>
+
+                        <p><strong>Due Date: </strong>{{task.due_date|date:'d F Y'}}</p>
+                        <p><strong>Due Time: </strong>{{task.due_time}}</p>
+
+                    </div>
+
+                    <div class="task-actions">
+                        <a href="{% url 'task_detail' task.id %}" class="btn btn-info">View</a>
+                        <a href="{% url 'edit_task' task.id %}" class="btn btn-secondary">Edit</a>
+                        <form action="{% url 'task_delete' task.id %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+
+{% endblock content %}
