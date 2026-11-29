@@ -21,6 +21,7 @@
 
             <div class="nav-actions">
                 {% if user.is_authenticated %}
+                    <h4>Hello, {{user.username}}</h4>
                     <a href="{% url 'task_create' %}" class="btn btn-primary">+ Create Task</a>
                     
                     <form method="POST" action="{% url 'logout' %}">
@@ -48,7 +49,7 @@
    
     <!-- Footer -->
     <footer class="footer">
-        <p>© 2026 TO DO | All Rights Reserved</p>
+        <p>Jehad Hasan | All Rights Reserved</p>
     </footer>
 
 </body>
