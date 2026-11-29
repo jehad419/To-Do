@@ -158,13 +158,16 @@ a {
 
 
 /* Filter Section */
-
 .filter-section {
     background: white;
     padding: 22px;
     border-radius: 9px;
     border: 1px solid #e5e7eb;
     margin-bottom: 35px;
+}
+
+/* Main Fix */
+.filter-section form {
     display: flex;
     align-items: flex-end;
     gap: 20px;
@@ -200,7 +203,9 @@ a {
     padding: 12px 25px;
 }
 
-
+.filter-section form .btn {
+    white-space: nowrap;
+}
 /* Task Sections */
 
 .task-section {
@@ -255,14 +260,6 @@ a {
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
 }
 
-.completed-card {
-    border-left: 4px solid #16845c;
-}
-
-.pending-card {
-    border-left: 4px solid #e5a000;
-}
-
 .task-header {
     display: flex;
     justify-content: space-between;
@@ -293,12 +290,12 @@ a {
     white-space: nowrap;
 }
 
-.completed-badge {
-    background: #dcfce7;
-    color: #16845c;
+.task-card .task-header .completed-badge {
+    background: #caefd8;
+    color: #1c9275;
 }
 
-.pending-badge {
+.task-card .task-header .pending-badge {
     background: #fef3c7;
     color: #b77900;
 }

@@ -5,7 +5,7 @@ from . import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login , authenticate , logout
 
-# @login_required
+@login_required
 def task_list(request):
     status_filter = request.GET.get('status','all')
     category_filter = request.GET.get('category','all')
@@ -42,7 +42,7 @@ def task_list(request):
 
 
 #Creating task
-# @login_required
+@login_required
 def task_create(request):
     if request.method == 'POST':
         form = forms.TaskForm(request.POST)
@@ -58,21 +58,21 @@ def task_create(request):
     return render(request , 'task_create.html',{'form':form,'button':'Create Task'})
 
 #Task details
-# @login_required
+@login_required
 def task_detail(request , task_id):
     task = get_object_or_404(models.Task, id=task_id, user=request.user)
     return render(request , 'task_detail.html',{'task':task})
 
 
 #Task Delete
-# @login_required
+@login_required
 def task_delete(request , task_id):
     task = get_object_or_404(models.Task, id=task_id, user = request.user)
     task.delete()
     return redirect('task_list')
 
 #Mark task completed
-# @login_required
+@login_required
 def task_mark_completed(request , task_id):
     task = get_object_or_404(models.Task , id = task_id, user=request.user)
     task.is_completed = True

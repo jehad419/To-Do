@@ -11,7 +11,7 @@
     <div class="dashboard-header">
         <div>
             <h1>Task Details</h1>
-            <p>View your task information and stay productive.</p>
+            <p>View your task information.</p>
         </div>
     </div>
 
@@ -70,11 +70,11 @@
 
                 <div class="task-actions">
 
-                    <a href="{% url 'task_list' %}" class="btn">
+                    <a href="{% url 'task_list' %}" class="btn btn-primary">
                         Back
                     </a>
 
-                    <a href="#" class="btn btn-secondary">
+                    <a href="{% url 'edit_task' task.id %}" class="btn btn-secondary">
                         Edit
                     </a>
 
@@ -84,6 +84,12 @@
                             Delete
                         </button>
                     </form>
+                    {% if not task.is_completed %}
+                        <form action="{% url 'task_mark_completed' task.id %}" method="POST">
+                            {% csrf_token %}
+                            <button class="btn btn-success">Mark Completed</button>
+                        </form>
+                    {% endif %}
 
                 </div>
 
