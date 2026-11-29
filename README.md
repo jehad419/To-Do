@@ -18,13 +18,13 @@ A simple CRUD projects where I can organize my daily tasks.
 ## Screenshots
 
 ### Home Page
-![home](image.png)
+![home](screenshots/home.png)
 
 ### Task List
-![Task List](image-1.png)
+![Task List](screenshots/task_list.png)
 
 ### Task Details
-![Task Detail](image.png)
+![Task Detail](screenshots/task_detail.png)
 
 
 
